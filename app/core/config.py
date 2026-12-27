@@ -35,3 +35,18 @@ class ApplicationDatabaseSettings(DatabaseSettings):
     postgres_password: SecretStr = Field(
         min_length=1, validation_alias="APP_DB_PASSWORD"
     )
+
+
+class LLMSettings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        extra="ignore",
+    )
+
+    ollama_model: str = "qwen3:4b"
+    ollama_base_url: str = "http://localhost:11434"
+    ollama_temperature: float = 0.0
+
+    ollama_reasoning: bool = False
+    ollama_num_predict: int = Field(default=256, gt=0)
+    ollama_timeout: float = Field(default=60.0, gt=0)
