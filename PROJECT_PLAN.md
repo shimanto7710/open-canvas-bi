@@ -6,7 +6,7 @@
 
 ## Product objective
 
-Build an AI-powered business intelligence platform that answers natural-language business questions using structured business data and documentation, performs statistical analysis, produces suitable visualizations, validates findings, and generates evidence-based reports. Use reproducible synthetic e-commerce data; distinguish verified observations, possible explanations, and unsupported causal claims.
+Build an AI-powered business intelligence platform that answers natural-language business questions using structured business data and documentation, performs statistical analysis, produces suitable visualizations, validates findings, and generates evidence-based reports. Use the Olist historical e-commerce dataset as the main business data source, plus isolated, deterministic synthetic fixtures for evaluation; distinguish verified observations, possible explanations, and unsupported causal claims.
 
 ## Minimum viable product
 
@@ -45,7 +45,7 @@ Use a simple model-provider boundary to allow model substitution without redesig
 
 #### Phase 2 — Database initialization and business dataset
 - Set up PostgreSQL and Docker Compose; define schema, relationships, SQLAlchemy connection/models and Alembic migrations.
-- Use fixed-seed synthetic data, realistic e-commerce metrics and intentional anomalies; document expected results. Configure separate migration, application and analytics roles, with read-only analytics access.
+- Import the nine Olist CSVs as needed from the local `data/` directory; develop reproducible, isolated fixed-seed synthetic evaluation fixtures for known results and edge cases. Keep raw downloads out of Git and document source, limitations and license/redistribution terms before publishing data. Configure separate migration, application and analytics roles, with read-only analytics access.
 - **Exit gate:** fresh database can be migrated and seeded reproducibly; manual benchmark queries work; write attempts by analytics credentials fail.
 
 #### Phase 3 — LLM generation layer
@@ -118,7 +118,7 @@ For each phase, document scope and ownership, interface contracts, prerequisites
 
 ## Data domains
 
-Business tables as needed: customers, categories, products, orders, order_items, payments, refunds, marketing_campaigns, campaign_performance, web_traffic, inventory. Application tables as needed: users, conversations, messages, analysis_runs, agent_executions, generated_reports, knowledge_documents, document_chunks, evaluation_results, approval_requests. Introduce models incrementally rather than creating all tables in advance.
+Business tables initially follow available Olist data: customers, product categories/translations, products, sellers, orders, order_items, order_payments and order_reviews; consider geolocation separately. Refunds, campaigns, traffic and inventory are not present in the downloaded Olist CSVs and must not be presented as real source data. Application tables as needed: users, conversations, messages, analysis_runs, agent_executions, generated_reports, knowledge_documents, document_chunks, evaluation_results, approval_requests. Introduce models incrementally rather than creating all tables in advance.
 
 ## API direction
 
@@ -130,6 +130,6 @@ Read-only analytics credentials, authorized schemas/tables, SQL parser-based sta
 
 ## Initial directory direction
 
-Start with a minimal `app/` package, `tests/`, `pyproject.toml`, `.env.example`, `.gitignore`, `README.md` and `PROJECT_STATUS.md` as needed. Add `core/`, `database/`, `models/`, `api/`, `main.py`, `scripts/` and `docs/` at their relevant milestones. Add agent, workflow, tool, retrieval, evaluation and MCP modules only at the relevant milestones. Do not create empty placeholder directories or competing directory layouts.
+Start with a minimal `app/` package, `tests/`, `pyproject.toml`, `.env.example`, `.gitignore`, `README.md` and `PROJECT_STATUS.md` as needed. Add `core/`, `database/` (with ORM models in `database/models/`), `api/`, `main.py`, `scripts/` and `docs/` at their relevant milestones. Add agent, workflow, tool, retrieval, evaluation and MCP modules only at the relevant milestones. Do not create empty placeholder directories or competing directory layouts.
 
 See `AGENTS.md` for the required mentoring and architecture-change process. See `PROJECT_STATUS.md` for the current task, decisions and deferred ideas.

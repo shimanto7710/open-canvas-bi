@@ -1,0 +1,102 @@
+{
+  "description": "Deterministic synthetic data for SQL and analytics evaluation; not Olist source data.",
+  "currency": "BRL",
+  "customers": [
+    {
+      "customer_id": "C1",
+      "customer_unique_id": "U1",
+      "customer_zip_code_prefix": "01001",
+      "customer_city": "sao paulo",
+      "customer_state": "SP"
+    },
+    {
+      "customer_id": "C2",
+      "customer_unique_id": "U2",
+      "customer_zip_code_prefix": "20010",
+      "customer_city": "rio de janeiro",
+      "customer_state": "RJ"
+    },
+    {
+      "customer_id": "C3",
+      "customer_unique_id": "U1",
+      "customer_zip_code_prefix": "01001",
+      "customer_city": "sao paulo",
+      "customer_state": "SP"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "O1",
+      "customer_id": "C1",
+      "order_status": "delivered",
+      "order_purchase_timestamp": "2018-01-01T10:00:00",
+      "order_approved_at": "2018-01-01T10:10:00",
+      "order_delivered_carrier_date": "2018-01-02T09:00:00",
+      "order_delivered_customer_date": "2018-01-04T15:00:00",
+      "order_estimated_delivery_date": "2018-01-06T00:00:00"
+    },
+    {
+      "order_id": "O2",
+      "customer_id": "C2",
+      "order_status": "delivered",
+      "order_purchase_timestamp": "2018-01-02T11:00:00",
+      "order_approved_at": "2018-01-02T11:10:00",
+      "order_delivered_carrier_date": "2018-01-03T09:00:00",
+      "order_delivered_customer_date": "2018-01-06T14:00:00",
+      "order_estimated_delivery_date": "2018-01-08T00:00:00"
+    },
+    {
+      "order_id": "O3",
+      "customer_id": "C3",
+      "order_status": "canceled",
+      "order_purchase_timestamp": "2018-01-03T12:00:00",
+      "order_approved_at": null,
+      "order_delivered_carrier_date": null,
+      "order_delivered_customer_date": null,
+      "order_estimated_delivery_date": "2018-01-09T00:00:00"
+    }
+  ],
+  "order_payments": [
+    {
+      "order_id": "O1",
+      "payment_sequential": 1,
+      "payment_type": "credit_card",
+      "payment_installments": 1,
+      "payment_value": "100.00"
+    },
+    {
+      "order_id": "O2",
+      "payment_sequential": 1,
+      "payment_type": "credit_card",
+      "payment_installments": 2,
+      "payment_value": "120.00"
+    },
+    {
+      "order_id": "O2",
+      "payment_sequential": 2,
+      "payment_type": "voucher",
+      "payment_installments": 1,
+      "payment_value": "80.00"
+    },
+    {
+      "order_id": "O3",
+      "payment_sequential": 1,
+      "payment_type": "boleto",
+      "payment_installments": 1,
+      "payment_value": "300.00"
+    }
+  ],
+  "expected": {
+    "total_orders": 3,
+    "payment_records": 4,
+    "total_recorded_payments": "600.00",
+    "delivered_orders": 2,
+    "delivered_order_payments": "300.00",
+    "canceled_orders": 1,
+    "unique_customers": 2,
+    "orders_by_state": {
+      "SP": 2,
+      "RJ": 1
+    }
+  }
+}

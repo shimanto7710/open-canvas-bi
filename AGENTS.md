@@ -19,6 +19,10 @@ OpenCanvas BI is Md Afser Uddin's learning-first AI engineering portfolio projec
 - Keep responses short, precise, and focused by default. Give the essential explanation and next step; provide long explanations only when requested. Preserve necessary warnings and decisions.
 - Always briefly explain each new tool, library, command or configuration we use: what it is, why we are using it here, and what it does. Do not assume the user already understands it. Keep explanations concise, usually one or two sentences per item.
 
+## Hands-on implementation preference
+
+- The user writes application code and runs installation/setup commands themselves. Provide short explanations, concrete steps and example code for them to type, then inspect and verify their implementation. Do not write or modify application code, tests, configuration or install dependencies on their behalf unless they explicitly request that specific action. Maintaining project documentation and status is allowed.
+
 ## Architecture consistency and learning
 
 - Explain the distinction between an independent reasoning agent, a deterministic workflow node, a tool, a service, and an external protocol. Do not label every component an agent.
