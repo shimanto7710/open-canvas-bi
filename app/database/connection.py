@@ -8,9 +8,9 @@ def create_analytics_engine() -> Engine:
     return create_database_engine(AnalyticsDatabaseSettings())
 
 
-def create_database_engine(settings: DatabaseSettings) -> Engine:
-    """Create a connection pool without opening a connection immediately."""
-    url = URL.create(
+def create_database_url(settings: DatabaseSettings) -> URL:
+    """Build a PostgreSQL connection URL from validated settings."""
+    return URL.create(
         drivername="postgresql+psycopg",
         username=settings.postgres_user,
         password=settings.postgres_password.get_secret_value(),
@@ -18,7 +18,11 @@ def create_database_engine(settings: DatabaseSettings) -> Engine:
         port=settings.postgres_port,
         database=settings.postgres_db,
     )
-    return create_engine(url, pool_pre_ping=True)
+
+
+def create_database_engine(settings: DatabaseSettings) -> Engine:
+    """Create a connection pool without opening a connection immediately."""
+    return create_engine(create_database_url(settings), pool_pre_ping=True)
 
 
 def check_connection(engine: Engine) -> None:

@@ -33,12 +33,12 @@ cp .env.example .env
 docker compose up -d
 ```
 
-Once PostgreSQL is ready, initialize roles, apply migrations, and grant analytics read access in this order:
+Once PostgreSQL is ready, initialize roles, enable pgvector, apply migrations, and grant table-specific analytics and knowledge access in this order:
 
 ```bash
 uv run python -m scripts.init_db
 uv run alembic upgrade head
-uv run python -m scripts.init_db --grant-business-access
+uv run python -m scripts.init_db --grant-business-access --grant-knowledge-access
 uv run python -m app.database.connection
 ```
 

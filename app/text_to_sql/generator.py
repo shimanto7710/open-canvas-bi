@@ -4,11 +4,17 @@ from app.text_to_sql.prompts import build_sql_messages
 from app.text_to_sql.schemas import SQLQuery
 
 
-def generate_sql(question: str, schema: dict) -> str:
+def generate_sql(
+    question: str,
+    schema: dict,
+    knowledge_context: str = "",
+) -> str:
+
     model = create_chat_model(LLMSettings())
     structured_model = model.with_structured_output(SQLQuery)
 
-    messages = build_sql_messages(question, schema)
+    messages = build_sql_messages(question, schema, knowledge_context)
+
     response = invoke_model(structured_model, messages)
 
     return response.query

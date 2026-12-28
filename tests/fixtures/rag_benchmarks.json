@@ -1,0 +1,122 @@
+[
+  {
+    "question": "How do we identify repeat buyers?",
+    "expected": ["Unique customers", "Relationships"]
+  },
+  {
+    "question": "Does GMV include shipping costs?",
+    "expected": ["Gross merchandise value (GMV)", "Freight value"]
+  },
+  {
+    "question": "Which orders are considered completed?",
+    "expected": ["Delivered orders"]
+  },
+  {
+    "question": "Does payment include canceled orders?",
+    "expected": ["Total recorded payment value", "Payment value by payment type"]
+  },
+  {
+    "question": "Which fields uniquely identify an order item?",
+    "expected": ["Entities and keys", "Gross merchandise value (GMV)"]
+  },
+  {
+    "question": "How do I avoid double counting when joining tables?",
+    "expected": ["Relationships", "Aggregation and data limitations", "Total orders", "Implementation sequencing"]
+  },
+  {
+    "question": "Should the total number of orders include orders that are not delivered?",
+    "expected": ["Total orders"]
+  },
+  {
+    "question": "Can a delivery timestamp alone prove that an order was delivered?",
+    "expected": ["Delivered orders"]
+  },
+  {
+    "question": "What should be the denominator when calculating the percentage of canceled orders?",
+    "expected": ["Canceled orders and cancellation rate"]
+  },
+  {
+    "question": "What is the difference between customer_id and customer_unique_id?",
+    "expected": ["Unique customers", "Relationships"]
+  },
+  {
+    "question": "Which column stores the actual recorded payment amount?",
+    "expected": ["Total recorded payment value", "Payment value by payment type"]
+  },
+  {
+    "question": "How can I break down paid amounts by payment method?",
+    "expected": ["Payment value by payment type"]
+  },
+  {
+    "question": "Why should I not average individual payment records to obtain the average amount paid per order?",
+    "expected": ["Average recorded payment per order"]
+  },
+  {
+    "question": "Which field contains the delivery charge for each purchased item?",
+    "expected": ["Freight value"]
+  },
+  {
+    "question": "Can I treat the total recorded amount paid as verified net profit?",
+    "expected": ["Total recorded payment value"]
+  },
+  {
+    "question": "Which table joins order items to the buyer's state?",
+    "expected": ["Customer state and seller state", "Entities and keys"]
+  },
+  {
+    "question": "Where should I look for a merchant's state rather than a buyer's state?",
+    "expected": ["Customer state and seller state"]
+  },
+  {
+    "question": "How do we measure elapsed days between purchase and delivery to the customer?",
+    "expected": ["Delivery time"]
+  },
+  {
+    "question": "Should orders with a negative elapsed delivery duration be included in average delivery time?",
+    "expected": ["Delivery time"]
+  },
+  {
+    "question": "Is the mean review rating weighted by reviews or by customers?",
+    "expected": ["Average review score"]
+  },
+  {
+    "question": "Which timestamp should define the month for an order trend by default?",
+    "expected": ["Aggregation and data limitations"]
+  },
+  {
+    "question": "Can this dataset tell us the amount of refunds and operating expenses?",
+    "expected": ["Aggregation and data limitations"]
+  },
+  {
+    "question": "What foreign key connects an order with its customer record?",
+    "expected": ["Entities and keys", "Customer state and seller state"]
+  },
+  {
+    "question": "How are products linked to their product categories?",
+    "expected": ["Entities and keys"]
+  },
+  {
+    "question": "Why is review_id alone unsuitable as a primary key?",
+    "expected": ["Column types and ingestion rules", "Entities and keys"]
+  },
+  {
+    "question": "Why must postal codes be stored as text rather than numeric values?",
+    "expected": ["Column types and ingestion rules"]
+  },
+  {
+    "question": "Can we safely assume that all purchase timestamps are in UTC?",
+    "expected": ["Column types and ingestion rules", "Delivery time"]
+  },
+  {
+    "question": "Why is the geolocation dataset not part of the initial business tables?",
+    "expected": ["Data source and scope", "Relationships"]
+  },
+  {
+    "question": "What prevents duplicate data imports into already populated business tables?",
+    "expected": ["Implementation sequencing"]
+  },
+  {
+    "question": "How should product category names without an English translation be handled?",
+    "expected": ["Column types and ingestion rules"]
+  }
+]

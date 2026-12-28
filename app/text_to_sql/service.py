@@ -22,7 +22,10 @@ SQL_ERROR_MESSAGES = {
 }
 
 
-def analyze_question(question: str) -> SQLAnalysisResult:
+def analyze_question(
+    question: str,
+    knowledge_context: str = "",
+) -> SQLAnalysisResult:
     engine = create_analytics_engine()
 
     try:
@@ -30,7 +33,7 @@ def analyze_question(question: str) -> SQLAnalysisResult:
     finally:
         engine.dispose()
 
-    query = generate_sql(question, schema)
+    query = generate_sql(question, schema, knowledge_context)
 
     try:
         results = execute_sql(query)

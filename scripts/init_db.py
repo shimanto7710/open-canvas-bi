@@ -74,23 +74,10 @@ def grant_initial_permissions(
         )
 
 
-def grant_business_access(
-    connection: Connection,
-    analytics: AnalyticsDatabaseSettings,
-):
-    with connection.connection.driver_connection.cursor() as cursor:
-        for table in BUSINESS_TABLES:
-            cursor.execute(
-                sql.SQL("GRANT SELECT ON TABLE public.{} TO {}").format(
-                    sql.Identifier(table),
-                    sql.Identifier(analytics.postgres_user),
-                )
-            )
-
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--grant-business-access", action="store_true")
+    parser.add_argument("--grant-knowledge-access", action="store_true")
     args = parser.parse_args()
 
     admin = DatabaseSettings()
@@ -119,10 +106,62 @@ def main():
             if args.grant_business_access:
                 grant_business_access(connection, analytics)
 
+            initialize_knowledge_schema(connection, migration, application)
+
+            if args.grant_knowledge_access:
+                grant_knowledge_access(connection, application)
+
         print("Database initialization successful.")
 
     finally:
         engine.dispose()
+
+
+def grant_knowledge_access(
+    connection: Connection,
+    application: ApplicationDatabaseSettings,
+):
+    with connection.connection.driver_connection.cursor() as cursor:
+        cursor.execute(
+            sql.SQL(
+                "GRANT SELECT, INSERT, UPDATE ON TABLE knowledge.document_chunks TO {}"
+            ).format(sql.Identifier(application.postgres_user))
+        )
+
+
+def initialize_knowledge_schema(
+    connection: Connection,
+    migration: MigrationDatabaseSettings,
+    application: ApplicationDatabaseSettings,
+):
+    with connection.connection.driver_connection.cursor() as cursor:
+        cursor.execute("CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA public")
+
+        cursor.execute(
+            sql.SQL("CREATE SCHEMA IF NOT EXISTS knowledge AUTHORIZATION {}").format(
+                sql.Identifier(migration.postgres_user)
+            )
+        )
+
+        cursor.execute(
+            sql.SQL("GRANT USAGE ON SCHEMA knowledge TO {}").format(
+                sql.Identifier(application.postgres_user)
+            )
+        )
+
+
+def grant_business_access(
+    connection: Connection,
+    analytics: AnalyticsDatabaseSettings,
+):
+    with connection.connection.driver_connection.cursor() as cursor:
+        for table in BUSINESS_TABLES:
+            cursor.execute(
+                sql.SQL("GRANT SELECT ON TABLE public.{} TO {}").format(
+                    sql.Identifier(table),
+                    sql.Identifier(analytics.postgres_user),
+                )
+            )
 
 
 if __name__ == "__main__":

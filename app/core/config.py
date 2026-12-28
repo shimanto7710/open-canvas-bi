@@ -50,3 +50,13 @@ class LLMSettings(BaseSettings):
     ollama_reasoning: bool = False
     ollama_num_predict: int = Field(default=256, gt=0)
     ollama_timeout: float = Field(default=60.0, gt=0)
+
+
+class EmbeddingSettings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        extra="ignore",
+    )
+
+    ollama_embedding_model: str = "nomic-embed-text:v1.5"
+    ollama_base_url: str = "http://localhost:11434"
