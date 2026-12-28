@@ -1,0 +1,54 @@
+[
+  {
+    "question": "How many orders are there?",
+    "expected": 99441
+  },
+  {
+    "question": "How many orders have been delivered?",
+    "expected": 96478
+  },
+  {
+    "question": "What is the total recorded payment value?",
+    "expected": "16008872.12"
+  },
+  {
+    "question": "How many distinct customer_unique_id values are there in the customers table?",
+    "expected": 96096
+  },
+  {
+    "question": "Count orders by order status. Return the status and order count.",
+    "expected": [
+      ["approved", 2],
+      ["canceled", 625],
+      ["created", 5],
+      ["delivered", 96478],
+      ["invoiced", 314],
+      ["processing", 301],
+      ["shipped", 1107],
+      ["unavailable", 609]
+    ]
+  },
+  {
+    "question": "What is the total recorded payment value for each payment type? Return payment type and total payment value, including all payment types.",
+    "expected": [
+      ["boleto", "2869361.27"],
+      ["credit_card", "12542084.19"],
+      ["debit_card", "217989.79"],
+      ["not_defined", "0.00"],
+      ["voucher", "379436.87"]
+    ]
+  },
+  {
+    "question": "What is the total recorded payment value for orders with status 'delivered'?",
+    "expected": "15422461.77"
+  },
+  {
+    "question": "Which three customer states have the most orders? Return customer state and order count, ordered by order count descending.",
+    "expected": [["SP", 41746], ["RJ", 12852], ["MG", 11635]],
+    "ordered": true
+  },
+  {
+    "question": "What is the total sum of order item prices, excluding freight, for delivered orders whose customer state is SP?",
+    "expected": "5067633.16"
+  }
+]

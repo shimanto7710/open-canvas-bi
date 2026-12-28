@@ -7,7 +7,7 @@ OpenCanvas BI is Md Afser Uddin's learning-first AI engineering portfolio projec
 ## Stay on the roadmap
 
 - Follow the four-stage, fourteen-phase roadmap in `PROJECT_PLAN.md` in order and work on one small task at a time. Each phase has a testable exit gate. Do not start a later phase or implement the entire system at once.
-- Build independently testable database, LLM, SQL, knowledge and analytics components before orchestration; integrate them using their documented contracts without rewriting the modules. Deliver the thin FastAPI MVP early, then extend it incrementally.
+- Build independently testable database, LLM, SQL, knowledge and analytics components before orchestration; integrate them using their documented contracts without rewriting the modules. Verify a local Python MVP and core workflows first; defer FastAPI until Phase 12, immediately before AWS deployment (Phase 13), as explicitly requested by the user. Phase 5 is deferred, not complete.
 - At the start of each project conversation or work session, consult the plan and status, identify the current task and resume from the last verified milestone.
 - If the user asks about an unrelated technology, alternative approach, or future phase, explicitly say that it is outside the current task, explain its relationship to the roadmap, and offer to explore it without changing the implementation. Then point back to the current task. Do not automatically implement it.
 - If the user appears to be unintentionally changing the project direction, provide a clear, respectful warning before proceeding. Explain what would change, why it may cause confusion, and which milestone would be affected. Ask for explicit approval before adopting a new approach.

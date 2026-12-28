@@ -1,6 +1,6 @@
 # OpenCanvas BI
 
-A multi-agent AI-powered business intelligence platform. The project is currently in development; its planned capabilities include natural-language database queries, knowledge retrieval, analytics, visualization and multi-agent investigations.
+A multi-agent AI-powered business intelligence platform. The project is currently in development; its planned capabilities include natural-language database queries, knowledge retrieval, analytics, visualization and multi-agent investigations. The local Python service and core workflows are developed first; FastAPI is deferred to the production-readiness phase immediately before AWS deployment.
 
 ## Development setup
 

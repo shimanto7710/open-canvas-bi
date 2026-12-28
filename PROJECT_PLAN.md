@@ -10,11 +10,11 @@ Build an AI-powered business intelligence platform that answers natural-language
 
 ## Minimum viable product
 
-The first end-to-end MVP is a natural-language question converted to SQL using relevant schema context, validated and executed with authorized read-only access, and answered using verified results through FastAPI (Phase 5). Tabular data and verified answers come first; validated charts are added in Phase 7. Start with one clear execution path and keep it working before expanding.
+The first local MVP is a natural-language question converted to SQL using relevant schema context, validated and executed with authorized read-only access, and answered with verified evidence through the Python service and a runnable local demonstration. Tabular data and verified answers come first; validated charts are added in Phase 7. By user decision, defer the HTTP interface until Phase 12, immediately before AWS deployment in Phase 13. Start with one clear execution path and keep it working before expanding.
 
 ## Delivery approach
 
-Use modular, incremental delivery in one codebase: each phase has a narrow responsibility, stable input/output contracts, a runnable demonstration, tests and a completion gate. Build independently testable services and tools before connecting them. Integration does not require rewriting a working module. Keep an end-to-end thin vertical slice early rather than delaying all integration to the end. Use CI, tests, configuration and security from the start, expanding them as capabilities arrive. No microservices solely for the sake of complexity; MCP boundaries are introduced only when useful.
+Use modular, incremental delivery in one codebase: each phase has a narrow responsibility, stable input/output contracts, a runnable demonstration, tests and a completion gate. Build independently testable services and tools before connecting them. Integration does not require rewriting a working module. Keep an independently runnable local vertical slice early; integrate the core services in LangGraph before adding the HTTP interface in the production-readiness stage. Use CI, tests, configuration and security from the start, expanding them as capabilities arrive. No microservices solely for the sake of complexity; MCP boundaries are introduced only when useful.
 
 ## Target responsibilities
 
@@ -30,7 +30,7 @@ Workers only become independently reasoning agents when their responsibilities j
 
 ## Technology choices
 
-Initial: Python 3.12 (verify compatibility), uv with a committed lockfile, FastAPI, Pydantic, PostgreSQL, SQLAlchemy, Psycopg 3, Alembic, Pytest, Ruff, Docker Compose. Introduce later at the relevant phase: LangChain, LangGraph, Ollama with optional cloud provider, SQLGlot, pgvector, hybrid retrieval with BM25/RRF/cross-encoder reranking, Pandas/NumPy/SciPy, Plotly, MCP, Langfuse or LangSmith, SSE, GitHub Actions, AWS. React/TypeScript frontend is optional and comes last. Verify versions against official documentation at implementation time.
+Initial: Python 3.12 (verify compatibility), uv with a committed lockfile, Pydantic, PostgreSQL, SQLAlchemy, Psycopg 3, Alembic, Pytest, Ruff, Docker Compose. Introduce later at the relevant phase: FastAPI (Phase 12), LangChain, LangGraph, Ollama with optional cloud provider, SQLGlot, pgvector, hybrid retrieval with BM25/RRF/cross-encoder reranking, Pandas/NumPy/SciPy, Plotly, MCP, Langfuse or LangSmith, SSE, GitHub Actions, AWS. React/TypeScript frontend is optional and comes last. Verify versions against official documentation at implementation time.
 
 Use a simple model-provider boundary to allow model substitution without redesigning workflows. Avoid premature abstractions or installing later-phase dependencies before needed.
 
@@ -52,15 +52,15 @@ Use a simple model-provider boundary to allow model substitution without redesig
 - Configure Ollama and a narrow provider interface for model substitution. Learn messages, prompts, model parameters, structured output, error/timeout handling and token metadata when available. Choose explicitly where LangChain owns model integration.
 - **Exit gate:** standalone model invocation and validated structured output work; provider is mockable for offline tests. No RAG or autonomous agents yet.
 
-### Stage B — Independently working capabilities and an early MVP
+### Stage B — Independently working capabilities and a local MVP
 
 #### Phase 4 — Secure Text-to-SQL
-- Build schema discovery, SQLGlot parser-based validation, authorized read-only execution with limits/timeouts, SQL generation and bounded error correction. Return typed question/query/result/evidence objects. Compare against independently calculated expected results.
+- Build schema discovery, SQLGlot parser-based validation, authorized read-only execution with limits/timeouts, SQL generation and fail-fast, user-friendly error reporting (automatic correction deferred by user decision). Return typed question/query/result/evidence objects. Compare against independently calculated expected results.
 - **Exit gate:** known business questions return correct results; prohibited statements, unauthorized access and oversized queries are rejected or bounded. Run independently from FastAPI and agents.
 
-#### Phase 5 — FastAPI and first end-to-end MVP
-- Create FastAPI application, health/readiness endpoints and a simple analysis endpoint that composes the existing LLM/SQL services. Define request and response schemas, error mapping, and API integration tests. No full conversation/report APIs yet.
-- **Exit gate:** one HTTP request returns a verified business answer and underlying data/evidence. Existing services remain usable outside HTTP. This is a genuine working MVP.
+#### Phase 5 — FastAPI and HTTP MVP (deferred to Phase 12)
+- User decision (2026-12-28): skip API implementation at this point; retain phase numbering for continuity and move this milestone into Phase 12 immediately before AWS deployment. Do not install FastAPI or create endpoints in Phases 6–11.
+- **Deferred exit gate:** one HTTP request returns verified business evidence via the existing service contracts; health/readiness and API integration tests pass in Phase 12. This milestone is not completed merely by deferring it.
 
 #### Phase 6 — RAG / knowledge retrieval module
 - Prepare business documentation and KPI definitions. Explicitly document framework versus custom ownership for ingestion, chunking, embeddings, vector storage, BM25, hybrid fusion, reranking and citations. Start with one retrieval path, then add justified improvements as measured experiments, not parallel competing defaults.
@@ -90,8 +90,9 @@ Use a simple model-provider boundary to allow model substitution without redesig
 
 ### Stage D — Production readiness and delivery
 
-#### Phase 12 — Full API, evaluation, observability and hardening
-- Expand REST API for conversations, runs/status, reports, approvals and documents; implement SSE, authentication, authorization, error handling, rate limits, audit logging and sensitive data redaction. Stream user-facing progress and summaries, never private reasoning.
+#### Phase 12 — FastAPI, full API, evaluation, observability and hardening
+- First implement the deferred Phase 5 FastAPI interface with health/readiness, analysis endpoint, typed request/response contracts, error mapping and HTTP integration tests. Keep the existing services independently runnable; verify an end-to-end HTTP business question.
+- Then expand REST API for conversations, runs/status, reports, approvals and documents; implement SSE, authentication, authorization, error handling, rate limits, audit logging and sensitive data redaction. Stream user-facing progress and summaries, never private reasoning.
 - Consolidate benchmark datasets built throughout earlier phases; compare deterministic baseline when useful, single-agent, multi-agent and validated/corrected systems. Measure SQL/result accuracy, retrieval relevance, routing, tool selection, task success, numerical accuracy, citations, faithfulness, latency, tokens, cost and retries. Integrate Langfuse or LangSmith to trace and monitor without leaking sensitive information.
 - **Exit gate:** reproducible benchmark report, meaningful traces, security and integration tests, CI checks, README and architecture documentation.
 
