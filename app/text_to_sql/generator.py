@@ -16,7 +16,7 @@ def generate_sql(
     messages = build_sql_messages(question, schema, knowledge_context)
 
     response = invoke_model(structured_model, messages)
-
+    print(response)
     return response.query
 
 

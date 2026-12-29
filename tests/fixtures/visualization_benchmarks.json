@@ -1,0 +1,82 @@
+[
+  {
+    "question": "Show monthly order trends in 2017 as a line chart",
+    "expected_chart": "line"
+  },
+  {
+    "question": "Show the distribution of orders by status",
+    "expected_chart": ["pie", "bar"]
+  },
+  {
+    "question": "Compare total payments by payment type",
+    "expected_chart": "bar"
+  },
+  {
+    "question": "Show a histogram of product prices",
+    "expected_chart": "histogram"
+  },
+  {
+    "question": "Show the top five customer states by order count as a bar chart",
+    "expected_chart": "bar"
+  },
+  {
+    "question": "Show monthly total recorded payment value in 2017 as a line chart ordered by month",
+    "expected_chart": "line"
+  },
+  {
+    "question": "Show the proportion of orders by order status as a pie chart",
+    "expected_chart": "pie"
+  },
+  {
+    "question": "Show the relationship between product weight in grams and order item price for up to 100 order items as a scatter chart",
+    "expected_chart": "scatter"
+  },
+  {
+    "question": "Show a histogram of freight values for up to 1000 order items",
+    "expected_chart": "histogram"
+  },
+  {
+    "question": "Show a box plot of order item prices for up to 1000 order items",
+    "expected_chart": "box"
+  },
+  {
+    "question": "Show a heatmap of order counts by customer state and order status",
+    "expected_chart": "heatmap"
+  },
+  {
+    "question": "Compare the top ten product categories by total order item price excluding freight as a bar chart",
+    "expected_chart": "bar"
+  },
+  {
+    "question": "Show the trend in daily order counts during January 2018, ordered by date",
+    "expected_chart": "line"
+  },
+  {
+    "question": "Show a pie chart of review record counts by review score",
+    "expected_chart": "pie"
+  },
+  {
+    "question": "Plot order item price against freight value for up to 100 order items using a scatter chart",
+    "expected_chart": "scatter"
+  },
+  {
+    "question": "Show a box plot of freight values for up to 1000 order items",
+    "expected_chart": "box"
+  },
+  {
+    "question": "Show a heatmap of payment record counts by payment type and payment installments for installment counts from 1 to 12",
+    "expected_chart": "heatmap"
+  },
+  {
+    "question": "Show the distribution of recorded payment amounts for up to 1000 payment records as a histogram",
+    "expected_chart": "histogram"
+  },
+  {
+    "question": "Compare the proportion of payment records by payment type",
+    "expected_chart": ["pie", "bar"]
+  },
+  {
+    "question": "Show a heatmap of order counts by purchase month and order status during 2017",
+    "expected_chart": "heatmap"
+  }
+]

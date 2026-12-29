@@ -12,6 +12,11 @@ Rules:
 6. Use table.column names and avoid unnecessary aliases.
 7. Never invent columns, tables, relationships or filters.
 8. Verify column ownership and join conditions before returning SQL.
+9. Return complete, executable SQL using actual schema names.
+10. Never use placeholders such as "...", example table names,
+    or incomplete SQL statements.
+11. Generate one complete, executable PostgreSQL SELECT statement
+12. using actual table and column names from the provided schema.
 
 Business definitions:
 - Delivered orders: orders.order_status = 'delivered'.
