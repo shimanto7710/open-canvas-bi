@@ -18,15 +18,11 @@ Use modular, incremental delivery in one codebase: each phase has a narrow respo
 
 ## Target responsibilities
 
-- **Supervisor agent:** interpret requests, request clarification, plan, delegate, coordinate, and synthesize validated findings; never directly execute arbitrary code or SQL.
-- **SQL agent:** discover schema, generate and correct SQL, use controlled and validated read-only tools, and return structured results.
-- **Knowledge agent:** retrieve company metric definitions, policies and evidence using RAG; return citations.
-- **Analysis worker/agent:** choose analytical methods as needed; calculate statistics through deterministic Python tools, not LLM arithmetic.
-- **Visualization worker/agent:** select charts where useful and return validated Plotly-compatible specifications built from verified data.
-- **Validation:** deterministic numerical and evidence checks combined with LLM review when useful; bounded correction loops.
-- **Reporting:** consolidate findings, supporting numbers, sources, charts, uncertainty and evidence-based recommendations. Start with Markdown; PDF is optional.
+- **Data Analyst Agent:** handle user-requested analysis end to end using existing RAG, schema discovery, validated read-only SQL, deterministic statistical calculations, and validated chart selection/rendering. Use LangGraph for controlled tool calls, shared state, conditional routing and bounded SQL recovery. Return structured evidence and results without requiring the second agent.
+- **Business Insight Agent:** use verified analytical results, relevant analysis history and business knowledge to identify unusual patterns, trends and potential business issues, suggest follow-up questions and formulate evidence-based recommendations. When necessary, request additional investigations from the Data Analyst Agent through a bounded, structured interface. Distinguish verified observations from hypotheses and avoid unsupported causal claims.
+- **Validation and reporting:** keep deterministic SQL, numerical and chart checks within the analyst workflow. Both agents ground their outputs in verified evidence; do not introduce an always-on reviewer agent or split a single analytical query across agents.
 
-Workers only become independently reasoning agents when their responsibilities justify an LLM. Keep tool logic separate from orchestration. Use shared structured workflow state to exchange task results. Use parallel execution only for genuinely independent tasks.
+**Multi-agent target decision (2026-12-29):** the user approved a two-agent architecture with distinct analytical and proactive insight responsibilities, replacing the earlier four-agent functional supervisor-worker proposal. Phase 8 delivers the independently usable Data Analyst Agent; Phase 9 adds the Business Insight Agent as a required learning and portfolio milestone. Ordinary questions must work without the Insight Agent. Insight generation is initially explicitly requested or enabled; optional background execution can be explored after the direct integration works. Reuse existing service contracts and model provider rather than duplicating analytics tools. Measure benefit, latency and additional model calls; persistent history and autonomous investigation are introduced incrementally.
 
 ## Technology choices
 
@@ -72,13 +68,16 @@ Use a simple model-provider boundary to allow model substitution without redesig
 
 ### Stage C — Agent engineering
 
-#### Phase 8 — Single-agent LangGraph workflow and baseline
-- Wrap existing SQL, knowledge and analysis interfaces as controlled tools; learn typed graph state, tool calling, conditional routing, error propagation, structured reporting and simple persistence/checkpointing. Keep deterministic nodes deterministic; distinguish a fixed pipeline from an agent.
-- **Exit gate:** one agent handles SQL-only, knowledge-only and combined questions through existing tools. Benchmark and preserve this baseline before advancing.
+#### Phase 8 — Data Analyst Agent with LangGraph
+- User decision (2026-12-29): replace repeated LLM-driven tool selection with a single structured SQL-and-operations plan, followed by deterministic LangGraph routing for data requests. Start with hybrid RAG and existing schema-grounded SQL generation; reuse validated read-only execution and deterministic calculations/chart rendering. Preserve the existing standalone SQL service/benchmarks and prior tool-calling experiment for comparison rather than running competing default paths.
+- Return an optional summary column and chart specification from the SQL generation call; validate against actual query results, then route to summary, chart, both or completion. Do not make additional LLM calls solely to select tools. Add bounded SQL/plan recovery and evaluate accuracy, routing and latency. Handle knowledge-only questions through a separate explicit entry path later; the initial SQL-first workflow is for data questions only.
+- **Exit gate:** independently usable analyst returns verified SQL results, applicable statistics and charts through existing services, supports knowledge/combined questions via an appropriate route, and has representative evaluation before Phase 9. Distinguish the plan-driven workflow from a fully autonomous tool-calling loop.
 
-#### Phase 9 — Supervisor-worker multi-agent orchestration
-- Introduce specialized agents only where independent reasoning is justified. Supervisor plans, delegates and coordinates via shared state. Parallelize independent tasks, add deterministic and LLM validation, bounded correction and evidence-grounded reporting.
-- **Exit gate:** complex business questions are routed and validated end-to-end, with agent execution traces and an apples-to-apples comparison to the single-agent baseline.
+#### Phase 9 — Business Insight Agent and multi-agent coordination
+- Implement a second independently reasoning agent with its own prompt, structured insight output and explicit access to verified analysis results, relevant history and business knowledge. Identify anomalies and trends, highlight meaningful changes, and suggest evidence-backed follow-up investigations.
+- Introduce appropriately scoped analysis history and agent-to-agent requests: the Insight Agent can request new analyses through the Data Analyst Agent, without duplicating SQL generation, splitting a single query into domain workers or bypassing existing database permissions. Bound follow-up iterations and handle errors. Treat potential causes as hypotheses until supported by evidence.
+- Keep ordinary analytical requests on the Phase 8 path; enable proactive insights optionally and explore background execution only after the direct integration is verified. Record agent/tool calls, evidence, errors/retries, latency and available token counts without exposing private reasoning.
+- **Exit gate:** the analyst works independently; the insight agent produces useful, grounded findings and follow-up suggestions from real results/history, can request a bounded additional analysis, and is evaluated for usefulness, faithfulness, latency and additional model calls.
 
 #### Phase 10 — MCP integration
 - Learn MCP hosts, clients, servers, tools, resources, prompts, transport and discovery. Expose the existing controlled database, analytics and knowledge tools through MCP; compare direct integration and MCP via the same contracts.

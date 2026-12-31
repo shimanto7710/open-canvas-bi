@@ -1,0 +1,108 @@
+{
+  "passed": 0,
+  "total": 20,
+  "accuracy": 0.0,
+  "mean_duration_seconds": 6.752758508300758,
+  "cases": [
+    {
+      "question": "Create a bar chart of unique customers by customer state for orders with status processing, and calculate the mean unique customer count across states.",
+      "passed": false,
+      "error": "PlanValidationError: Operation 'summary' requires chart_spec to be null. Choose the operation requested by the original question."
+    },
+    {
+      "question": "For dates with order items in 2017-05, calculate the mean and median daily item count by purchase date.",
+      "passed": false,
+      "error": "ValidationError: 1 validation error for SQLPlan"
+    },
+    {
+      "question": "Plot a chronological line chart of observed monthly freight totals for customers in RS.",
+      "passed": false,
+      "error": "SQLValidationError: Unauthorized function: TIME_TO_STR"
+    },
+    {
+      "question": "Which five seller cities within RS contain the most seller records?",
+      "passed": false,
+      "error": "PlanValidationError: Operation 'summary' requires chart_spec to be null. Choose the operation requested by the original question."
+    },
+    {
+      "question": "For dates with order items in 2017-09, calculate the mean and median daily item count by purchase date.",
+      "passed": false,
+      "error": "PlanValidationError: Operation 'data' requires summary_column to be null. Choose the operation requested by the original question."
+    },
+    {
+      "question": "Plot a chronological line chart of observed monthly freight totals for customers in PR.",
+      "passed": false,
+      "error": "SQLValidationError: Unauthorized function: TIME_TO_STR"
+    },
+    {
+      "question": "Create a bar chart of unique customers by customer state for orders with status delivered, and calculate the mean unique customer count across states.",
+      "passed": false,
+      "error": "PlanValidationError: Operation 'summary' requires chart_spec to be null. Choose the operation requested by the original question."
+    },
+    {
+      "question": "Create a bar chart of unique customers by customer state for orders with status invoiced, and calculate the mean unique customer count across states.",
+      "passed": false,
+      "error": "PlanValidationError: Operation 'chart' requires summary_column to be null. Choose the operation requested by the original question."
+    },
+    {
+      "question": "For dates with order items in 2017-06, calculate the mean and median daily item count by purchase date.",
+      "passed": false,
+      "error": "PlanValidationError: Operation 'data' requires summary_column to be null. Choose the operation requested by the original question."
+    },
+    {
+      "question": "Plot a chronological line chart of observed monthly freight totals for customers in MG.",
+      "passed": false,
+      "error": "SQLValidationError: Unauthorized function: TIME_TO_STR"
+    },
+    {
+      "question": "Create a bar chart of unique customers by customer state for orders with status shipped, and calculate the mean unique customer count across states.",
+      "passed": false,
+      "error": "PlanValidationError: Operation 'summary' requires chart_spec to be null. Choose the operation requested by the original question."
+    },
+    {
+      "question": "Plot a chronological line chart of observed monthly freight totals for customers in SP.",
+      "passed": false,
+      "error": "SQLValidationError: Unauthorized function: TIME_TO_STR"
+    },
+    {
+      "question": "Which five seller cities within RJ contain the most seller records?",
+      "passed": false,
+      "error": "PlanValidationError: Operation 'summary' requires chart_spec to be null. Choose the operation requested by the original question."
+    },
+    {
+      "question": "Plot a chronological line chart of observed monthly freight totals for customers in RJ.",
+      "passed": false,
+      "error": "SQLValidationError: Unauthorized function: TIME_TO_STR"
+    },
+    {
+      "question": "Which five seller cities within MG contain the most seller records?",
+      "passed": false,
+      "error": "PlanValidationError: Operation 'summary' requires chart_spec to be null. Choose the operation requested by the original question."
+    },
+    {
+      "question": "Create a bar chart of unique customers by customer state for orders with status canceled, and calculate the mean unique customer count across states.",
+      "passed": false,
+      "error": "PlanValidationError: Operation 'summary' requires chart_spec to be null. Choose the operation requested by the original question."
+    },
+    {
+      "question": "For dates with order items in 2017-07, calculate the mean and median daily item count by purchase date.",
+      "passed": false,
+      "error": "PlanValidationError: Operation 'data' requires summary_column to be null. Choose the operation requested by the original question."
+    },
+    {
+      "question": "For dates with order items in 2017-08, calculate the mean and median daily item count by purchase date.",
+      "passed": false,
+      "error": "PlanValidationError: Operation 'data' requires summary_column to be null. Choose the operation requested by the original question."
+    },
+    {
+      "question": "Which five seller cities within SP contain the most seller records?",
+      "passed": false,
+      "error": "PlanValidationError: Operation 'summary' requires chart_spec to be null. Choose the operation requested by the original question."
+    },
+    {
+      "question": "Which five seller cities within PR contain the most seller records?",
+      "passed": false,
+      "error": "PlanValidationError: Operation 'summary' requires chart_spec to be null. Choose the operation requested by the original question."
+    }
+  ]
+}
